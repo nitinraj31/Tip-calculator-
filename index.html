@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Tip Calculator with Group Management</title>
+    <meta name="description" content="Professional tip calculator with group management, individual names, and detailed bill splitting">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <div class="title-icon-wrapper">
+                        <i class="fas fa-calculator pulse-icon"></i>
+                    </div>
+                    <div class="title-text">
+                        <div class="main-title">Advanced Tip Calculator</div>
+                        <div class="subtitle">Smart • Flexible • Beautiful</div>
+                    </div>
+                    <span class="version-badge">v2.0</span>
+                </h1>
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle" title="Toggle dark/light mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <select class="currency-selector" id="currencySelector">
+                        <option value="USD">$ USD</option>
+                        <option value="EUR">€ EUR</option>
+                        <option value="GBP">£ GBP</option>
+                        <option value="CAD">C$ CAD</option>
+                        <option value="AUD">A$ AUD</option>
+                        <option value="JPY">¥ JPY</option>
+                        <option value="INR">₹ INR</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Calculator -->
+        <main class="main-content">
+            <div class="calculator-container">
+                <!-- Left Panel - Input Section -->
+                <div class="input-panel">
+                    <div class="card">
+                        <h2 class="section-title">
+                            <i class="fas fa-receipt"></i>
+                            Bill Details
+                        </h2>
+                        
+                        <!-- Bill Amount -->
+                        <div class="input-group">
+                            <label for="billAmount" class="input-label">Bill Amount</label>
+                            <div class="input-wrapper">
+                                <span class="currency-symbol" id="currencySymbol">$</span>
+                                <input type="number" 
+                                       id="billAmount" 
+                                       class="input-field" 
+                                       placeholder="0.00" 
+                                       step="0.01" 
+                                       min="0">
+                            </div>
+                            <div class="input-error" id="billAmountError"></div>
+                        </div>
+
+                        <!-- Service Quality Rating -->
+                        <div class="input-group">
+                            <label class="input-label">Service Quality</label>
+                            <div class="service-rating" id="serviceRating">
+                                <button class="rating-btn" data-rating="1">
+                                    <i class="fas fa-star"></i>
+                                    <span>Poor (10%)</span>
+                                </button>
+                                <button class="rating-btn" data-rating="2">
+                                    <i class="fas fa-star"></i>
+                                    <span>Fair (15%)</span>
+                                </button>
+                                <button class="rating-btn" data-rating="3">
+                                    <i class="fas fa-star"></i>
+                                    <span>Good (18%)</span>
+                                </button>
+                                <button class="rating-btn active" data-rating="4">
+                                    <i class="fas fa-star"></i>
+                                    <span>Great (20%)</span>
+                                </button>
+                                <button class="rating-btn" data-rating="5">
+                                    <i class="fas fa-star"></i>
+                                    <span>Excellent (25%)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Calculation Mode Toggle -->
+                        <div class="input-group">
+                            <label class="input-label">
+                                <i class="fas fa-toggle-on"></i>
+                                Calculation Mode
+                            </label>
+                            <div class="calculation-mode-toggle">
+                                <div class="mode-options">
+                                    <button class="mode-btn mode-toggle-btn active" id="singleModeBtn" data-mode="single">
+                                        <i class="fas fa-user"></i>
+                                        <span>Single Person</span>
+                                        <div class="mode-description">Just for me</div>
+                                    </button>
+                                    <button class="mode-btn mode-toggle-btn" id="groupModeBtn" data-mode="group">
+                                        <i class="fas fa-users"></i>
+                                        <span>Group Split</span>
+                                        <div class="mode-description">Split with friends</div>
+                                    </button>
+                                </div>
+                                <div class="mode-indicator" id="modeIndicator"></div>
+                            </div>
+                        </div>
+
+                        <!-- Tip Percentage -->
+                        <div class="input-group">
+                            <label for="tipPercentage" class="input-label">
+                                <i class="fas fa-percentage"></i>
+                                Tip Percentage
+                                <span class="tip-display" id="tipDisplay">20%</span>
+                            </label>
+                            <div class="tip-controls">
+                                <div class="preset-tips">
+                                    <button class="preset-btn" data-tip="10">10%</button>
+                                    <button class="preset-btn" data-tip="15">15%</button>
+                                    <button class="preset-btn" data-tip="18">18%</button>
+                                    <button class="preset-btn active" data-tip="20">20%</button>
+                                    <button class="preset-btn" data-tip="25">25%</button>
+                                </div>
+                                <div class="custom-tip">
+                                    <input type="range" 
+                                           id="tipSlider" 
+                                           class="tip-slider" 
+                                           min="0" 
+                                           max="50" 
+                                           value="20" 
+                                           step="0.5">
+                                    <input type="number" 
+                                           id="customTip" 
+                                           class="custom-tip-input" 
+                                           min="0" 
+                                           max="100" 
+                                           value="20" 
+                                           step="0.5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Group Management Section -->
+                        <div class="input-group group-section" id="groupManagement">
+                            <div class="group-header">
+                                <label class="input-label">
+                                    <i class="fas fa-users"></i>
+                                    Group Members
+                                    <span class="feature-badge">Enhanced</span>
+                                </label>
+                                <div class="group-controls">
+                                    <button class="btn-icon pulse-animation" id="addPersonBtn" title="Add Person">
+                                        <i class="fas fa-user-plus"></i>
+                                    </button>
+                                    <button class="btn-icon" id="clearGroupBtn" title="Clear All">
+                                        <i class="fas fa-user-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Group Members List -->
+                            <div class="group-members" id="groupMembers">
+                                <div class="member-item" data-member-id="1">
+                                    <div class="member-input">
+                                        <i class="fas fa-user member-icon"></i>
+                                        <input type="text" 
+                                               class="member-name-input" 
+                                               placeholder="Enter name..." 
+                                               value="You">
+                                        <button class="btn-remove-member" data-member-id="1">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Quick Add Options -->
+                            <div class="quick-add-section">
+                                <label class="input-label-small">Quick Add:</label>
+                                <div class="quick-add-buttons">
+                                    <button class="quick-add-btn" data-count="2">2 People</button>
+                                    <button class="quick-add-btn" data-count="3">3 People</button>
+                                    <button class="quick-add-btn" data-count="4">4 People</button>
+                                    <button class="quick-add-btn" data-count="6">6 People</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Options Toggle -->
+                        <div class="advanced-toggle">
+                            <button class="toggle-btn" id="advancedToggle">
+                                <i class="fas fa-cog"></i>
+                                Advanced Options
+                                <i class="fas fa-chevron-down toggle-arrow"></i>
+                            </button>
+                        </div>
+
+                        <!-- Advanced Options Panel -->
+                        <div class="advanced-options" id="advancedOptions">
+                            <div class="input-group">
+                                <label for="taxPercentage" class="input-label">Tax Percentage (Optional)</label>
+                                <input type="number" 
+                                       id="taxPercentage" 
+                                       class="input-field" 
+                                       placeholder="0.00" 
+                                       step="0.01" 
+                                       min="0" 
+                                       max="50">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="discountAmount" class="input-label">Discount Amount (Optional)</label>
+                                <input type="number" 
+                                       id="discountAmount" 
+                                       class="input-field" 
+                                       placeholder="0.00" 
+                                       step="0.01" 
+                                       min="0">
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="tipOnTax" class="checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    Calculate tip on tax-inclusive amount
+                                </label>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="roundUp" class="checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    Round up total to nearest dollar
+                                </label>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="splitEvenly" class="checkbox" checked>
+                                    <span class="checkbox-custom"></span>
+                                    Split bill evenly among all members
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Results Section -->
+                <div class="results-panel">
+                    <div class="card">
+                        <h2 class="section-title">
+                            <i class="fas fa-calculator"></i>
+                            Calculation Results
+                        </h2>
+
+                        <!-- Main Results Display -->
+                        <div class="results-display">
+                            <div class="result-item primary">
+                                <div class="result-label">Total Amount</div>
+                                <div class="result-value" id="totalAmount">$0.00</div>
+                            </div>
+
+                            <div class="result-item">
+                                <div class="result-label">Bill Amount</div>
+                                <div class="result-value" id="displayBillAmount">$0.00</div>
+                            </div>
+
+                            <div class="result-item">
+                                <div class="result-label">Tip Amount</div>
+                                <div class="result-value" id="tipAmount">$0.00</div>
+                            </div>
+
+                            <div class="result-item" id="taxResult" style="display: none;">
+                                <div class="result-label">Tax Amount</div>
+                                <div class="result-value" id="taxAmount">$0.00</div>
+                            </div>
+
+                            <div class="result-item" id="discountResult" style="display: none;">
+                                <div class="result-label">Discount Applied</div>
+                                <div class="result-value negative" id="discountDisplay">-$0.00</div>
+                            </div>
+                        </div>
+
+                        <!-- Single Person Results -->
+                        <div class="single-person-results" id="singlePersonResults" style="display: none;">
+                            <!-- Dynamic single person results will be inserted here by JavaScript -->
+                        </div>
+
+                        <!-- Group Results -->
+                        <div class="group-results" id="groupResults" style="display: none;">
+                            <!-- Dynamic group results will be inserted here by JavaScript -->
+                        </div>
+
+                        <!-- Individual Member Breakdown -->
+                        <div class="members-breakdown-section" id="membersBreakdownSection">
+                            <h3 class="subsection-title">
+                                <i class="fas fa-users"></i>
+                                Individual Breakdown
+                                <span class="member-count" id="memberCount">(1 person)</span>
+                            </h3>
+                            <div class="members-breakdown" id="membersBreakdown">
+                                <!-- Dynamic member breakdown will be inserted here -->
+                            </div>
+                        </div>
+
+                        <!-- Group Summary -->
+                        <div class="group-summary" id="groupSummary">
+                            <div class="summary-item">
+                                <div class="summary-label">Total per Person (Average)</div>
+                                <div class="summary-value" id="averagePerPerson">$0.00</div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" id="saveCalculation">
+                                <i class="fas fa-save"></i>
+                                Save Calculation
+                            </button>
+                            <button class="btn btn-secondary" id="shareResults">
+                                <i class="fas fa-share"></i>
+                                Share Results
+                            </button>
+                            <button class="btn btn-secondary" id="resetCalculator">
+                                <i class="fas fa-refresh"></i>
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Section -->
+            <div class="history-section">
+                <div class="card">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-history"></i>
+                            Calculation History
+                        </h2>
+                        <div class="history-controls">
+                            <button class="btn btn-small" id="exportHistory">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                            <button class="btn btn-small btn-danger" id="clearHistory">
+                                <i class="fas fa-trash"></i>
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <div class="empty-state">
+                            <i class="fas fa-clock"></i>
+                            <p>No calculations saved yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Advanced Tip Calculator - Group Edition. Perfect for splitting bills with friends!</p>
+                <div class="footer-links">
+                    <button class="link-btn" id="aboutBtn">About</button>
+                    <button class="link-btn" id="helpBtn">Help</button>
+                    <button class="link-btn" id="feedbackBtn">Feedback</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Person Modal -->
+    <div class="modal" id="addPersonModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Group Member</h3>
+                <button class="modal-close" data-modal="addPersonModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="newPersonName" class="input-label">Person's Name</label>
+                    <input type="text" 
+                           id="newPersonName" 
+                           class="input-field" 
+                           placeholder="Enter name..." 
+                           maxlength="50">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="confirmAddPerson">
+                        <i class="fas fa-user-plus"></i>
+                        Add Person
+                    </button>
+                    <button class="btn btn-secondary" data-modal="addPersonModal" onclick="tipCalculator.closeModal('addPersonModal')">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="modal" id="shareModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Share Calculation Results</h3>
+                <button class="modal-close" data-modal="shareModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="share-options">
+                    <button class="share-btn" id="copyToClipboard">
+                        <i class="fas fa-copy"></i>
+                        Copy to Clipboard
+                    </button>
+                    <button class="share-btn" id="shareWhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                        Share via WhatsApp
+                    </button>
+                    <button class="share-btn" id="shareEmail">
+                        <i class="fas fa-envelope"></i>
+                        Share via Email
+                    </button>
+                </div>
+                <div class="share-preview">
+                    <h4>Preview:</h4>
+                    <div class="preview-content" id="sharePreview"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>About Group Tip Calculator</h3>
+                <button class="modal-close" data-modal="aboutModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="about-content">
+                    <h4>Enhanced Features:</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Individual group member management</li>
+                        <li><i class="fas fa-check"></i> Personal breakdown for each member</li>
+                        <li><i class="fas fa-check"></i> Smart tip calculation with service quality rating</li>
+                        <li><i class="fas fa-check"></i> Bill splitting with custom names</li>
+                        <li><i class="fas fa-check"></i> Multiple currency support</li>
+                        <li><i class="fas fa-check"></i> Tax and discount calculations</li>
+                        <li><i class="fas fa-check"></i> Dark/Light theme toggle</li>
+                        <li><i class="fas fa-check"></i> Calculation history with export</li>
+                        <li><i class="fas fa-check"></i> Mobile-responsive design</li>
+                        <li><i class="fas fa-check"></i> Enhanced sharing with member details</li>
+                    </ul>
+                    <p>Perfect for group dining, parties, and any shared expense calculation!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal" id="helpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>How to Use Group Features</h3>
+                <button class="modal-close" data-modal="helpModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="help-content">
+                    <div class="help-section">
+                        <h4><i class="fas fa-1"></i> Enter Bill Amount</h4>
+                        <p>Input your total bill amount in the bill amount field.</p>
+                    </div>
+                    <div class="help-section">
+                        <h4><i class="fas fa-2"></i> Add Group Members</h4>
+                        <p>Click the + button to add people, or use quick add buttons for common group sizes.</p>
+                    </div>
+                    <div class="help-section">
+                        <h4><i class="fas fa-3"></i> Name Your Group</h4>
+                        <p>Enter names for each person to get personalized breakdown results.</p>
+                    </div>
+                    <div class="help-section">
+                        <h4><i class="fas fa-4"></i> Set Tip Percentage</h4>
+                        <p>Rate service quality or manually adjust tip percentage using controls.</p>
+                    </div>
+                    <div class="help-section">
+                        <h4><i class="fas fa-5"></i> View Individual Results</h4>
+                        <p>See exactly how much each person owes, including their share of tip and tax.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="modal" id="feedbackModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Send Feedback</h3>
+                <button class="modal-close" data-modal="feedbackModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="feedback-form">
+                    <div class="input-group">
+                        <label class="input-label">Your Feedback</label>
+                        <textarea class="feedback-textarea" placeholder="Tell us about your experience with group features, suggestions, or report issues..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Email (Optional)</label>
+                        <input type="email" class="input-field" placeholder="your@email.com">
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Feedback
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
